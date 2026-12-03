@@ -23,7 +23,9 @@ CREATE TABLE productos (
 
 CREATE TABLE clientes (
     id_cliente INT AUTO_INCREMENT PRIMARY KEY,
-    nombres VARCHAR(100)
+    nombres VARCHAR(100),
+    apellidos VARCHAR(100),
+    telefono CHAR(9)
 );
 
 CREATE TABLE combos (
