@@ -1,147 +1,277 @@
-/* ===== Colores del sistema (cámbialos aquí y se actualiza todo) ===== */
+/* =====================================================
+   Sistema de ventas - estilo administrativo
+   Azul marino + blanco
+   ===================================================== */
+
+/* ===== Colores y medidas (cámbialos aquí y se actualiza todo) ===== */
 :root {
-  --azul: #14274e;
-  --azul-oscuro: #0b1735;
-  --azul-claro: #e8edf8;
-  --fondo: #f4f6fb;
+  --azul-900: #0b1530;
+  --azul-800: #12234b;
+  --azul-700: #1b3470;
+  --azul-100: #e6edfa;
+  --azul-50: #f3f6fd;
+  --fondo: #f3f5f9;
   --blanco: #ffffff;
-  --borde: #dfe4ef;
-  --texto: #1f2937;
-  --texto-suave: #6b7280;
+  --borde: #e2e8f0;
+  --texto: #111827;
+  --texto-suave: #64748b;
   --peligro: #dc2626;
+  --sombra-suave: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --sombra-modal: 0 20px 45px rgba(11, 21, 48, 0.3);
+  --ancho-barra: 250px;
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bulma-family-primary: var(--fuente);
+}
+
+body,
+.button,
+.input,
+.select select {
+  font-family: var(--fuente);
 }
 
 body {
   background-color: var(--fondo);
   color: var(--texto);
+  -webkit-font-smoothing: antialiased;
 }
 
-.title {
-  color: var(--azul);
-}
-
-/* ===== Barra lateral (azul oscuro con letras blancas) ===== */
+/* ===== Barra lateral ===== */
 .barra-lateral {
   position: fixed;
   top: 0;
   left: 0;
-  width: 240px;
+  width: var(--ancho-barra);
   height: 100vh;
-  background-color: var(--azul);
-  padding: 1.5rem 1rem;
+  background: linear-gradient(180deg, var(--azul-800) 0%, var(--azul-900) 100%);
+  padding: 1.25rem 0.9rem;
+  box-shadow: 2px 0 12px rgba(11, 21, 48, 0.15);
+  z-index: 50;
+}
+
+.barra-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.5rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.barra-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--blanco);
+  color: var(--azul-800);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .barra-titulo {
   color: var(--blanco);
   font-weight: 700;
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
-  padding-left: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.barra-subtitulo {
+  color: #9fb0d6;
+  font-size: 0.75rem;
 }
 
 .barra-lateral .menu-label {
-  color: #a9b6d6;
+  color: #7f92bd;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin: 0 0.5rem 0.5rem;
 }
 
 .barra-lateral .menu-list a {
-  color: #dbe3f5;
+  position: relative;
+  color: #cfd9f1;
+  font-size: 0.92rem;
+  font-weight: 500;
   border-radius: 8px;
+  padding: 0.65rem 0.75rem;
 }
 
 .barra-lateral .menu-list a:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.08);
   color: var(--blanco);
 }
 
-/* Opción de la página actual: blanca con letra azul */
+/* Opción de la página actual: fondo suave y franja de color a la izquierda */
 .barra-lateral .menu-list a.is-active {
-  background-color: var(--blanco);
-  color: var(--azul);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--blanco);
   font-weight: 600;
 }
 
-.contenido-principal {
-  margin-left: 240px;
+.barra-lateral .menu-list a.is-active::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 20%;
+  height: 60%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background-color: #7aa2ff;
 }
 
 /* ===== Contenido ===== */
+.contenido-principal {
+  margin-left: var(--ancho-barra);
+  min-height: 100vh;
+}
+
+.contenido-principal .section {
+  padding: 2rem;
+}
+
 .contenido {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .barra-acciones {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.25rem;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .barra-acciones .title {
-  margin-bottom: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--azul-800);
+  margin-bottom: 0.2rem;
+}
+
+.subtitulo-pagina {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
 }
 
 /* ===== Botones ===== */
+.button {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+/* Botón principal (Nuevo producto, Registrar, Guardar cambios) */
 .button.is-info {
-  background-color: var(--azul);
+  background-color: var(--azul-800);
   border-color: transparent;
   color: var(--blanco);
+  box-shadow: 0 1px 2px rgba(18, 35, 75, 0.3);
 }
 
 .button.is-info:hover,
 .button.is-info:focus {
-  background-color: var(--azul-oscuro);
+  background-color: var(--azul-700);
   color: var(--blanco);
 }
 
-/* Botón Editar: blanco con borde azul */
+.button.is-info:focus:not(:active) {
+  box-shadow: 0 0 0 3px rgba(27, 52, 112, 0.25);
+}
+
+/* Botón Editar: blanco con borde suave */
 .button.btn-editar {
   background-color: var(--blanco);
-  border-color: var(--azul);
-  color: var(--azul);
+  border-color: var(--borde);
+  color: var(--azul-800);
+  box-shadow: none;
 }
 
 .button.btn-editar:hover {
-  background-color: var(--azul);
-  color: var(--blanco);
+  background-color: var(--azul-100);
+  border-color: var(--azul-100);
+  color: var(--azul-800);
 }
 
-/* Después de hacer clic vuelve a verse blanco (no se queda oscuro) */
 .button.btn-editar:focus:not(:hover) {
   background-color: var(--blanco);
-  color: var(--azul);
+  color: var(--azul-800);
+  box-shadow: 0 0 0 3px rgba(27, 52, 112, 0.15);
+}
+
+/* Botón secundario (Cancelar) */
+.button:not(.is-info) {
+  background-color: var(--blanco);
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.button:not(.is-info):hover {
+  background-color: var(--azul-50);
+  border-color: #cbd5e1;
+  color: var(--texto);
 }
 
 /* ===== Tabla ===== */
 .caja-tabla {
   background-color: var(--blanco);
-  padding: 0;
-  border-radius: 12px;
   border: 1px solid var(--borde);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--sombra-suave);
+  overflow-x: auto;
 }
 
-/* Encabezado azul oscuro con letras blancas */
+.tabla-lista {
+  background-color: transparent;
+  margin-bottom: 0;
+}
+
 .tabla-lista thead th {
-  background-color: var(--azul);
-  color: var(--blanco);
-  border-color: var(--azul);
-  font-size: 0.75rem;
+  background-color: #f8fafc;
+  color: var(--texto-suave);
+  border-color: var(--borde);
+  border-width: 0 0 1px;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.9rem 1rem;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 1rem;
+  white-space: nowrap;
 }
 
 .tabla-lista td {
-  padding: 0.9rem 1rem;
+  color: var(--texto);
+  border-color: #eef2f7;
+  font-size: 0.92rem;
+  padding: 0.85rem 1rem;
   vertical-align: middle;
-  border-color: var(--borde);
+}
+
+.tabla-lista tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .tabla-lista tbody tr:hover td {
-  background-color: var(--azul-claro);
+  background-color: var(--azul-50);
+}
+
+/* Nombre del producto en negrita */
+.tabla-lista td:first-child:not([colspan]) {
+  font-weight: 600;
+  color: var(--azul-800);
+}
+
+/* Precios, stock, mínimo y acciones alineados a la derecha */
+.tabla-lista th:nth-child(n+5),
+.tabla-lista td:nth-child(n+5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Stock bajo: el número se pone en rojo */
@@ -154,13 +284,12 @@ body {
 .fondo-modal {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(11, 23, 53, 0.55);
+  inset: 0;
+  background-color: rgba(11, 21, 48, 0.55);
+  backdrop-filter: blur(2px);
   align-items: center;
   justify-content: center;
+  padding: 1rem;
   z-index: 100;
 }
 
@@ -170,22 +299,64 @@ body {
 
 .caja-modal {
   background-color: var(--blanco);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 1.75rem;
   width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
+  max-width: 540px;
+  max-height: 92vh;
   overflow-y: auto;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--sombra-modal);
+}
+
+.caja-modal .title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--azul-800);
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.caja-modal .label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.input,
+.select select {
+  border-radius: 8px;
+  border-color: #d5dce8;
+  box-shadow: none;
+}
+
+.input:hover,
+.select select:hover {
+  border-color: #b6c2d9;
 }
 
 .input:focus,
 .select select:focus {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 3px rgba(20, 39, 78, 0.2);
+  border-color: var(--azul-700);
+  box-shadow: 0 0 0 3px rgba(27, 52, 112, 0.18);
 }
 
-/* ===== Celular: la barra pasa arriba ===== */
+.input:disabled {
+  background-color: #f1f5f9;
+  color: var(--texto-suave);
+}
+
+/* Botones del formulario: abajo a la derecha, con el principal al extremo */
+.caja-modal .buttons {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+
+/* ===== Celular y tablet: la barra pasa arriba ===== */
 @media (max-width: 768px) {
   .barra-lateral {
     position: static;
@@ -195,5 +366,14 @@ body {
 
   .contenido-principal {
     margin-left: 0;
+  }
+
+  .contenido-principal .section {
+    padding: 1.25rem 1rem;
+  }
+
+  .barra-acciones {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

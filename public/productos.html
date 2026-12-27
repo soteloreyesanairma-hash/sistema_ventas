@@ -4,16 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Productos</title>
+    <title>Productos | Sistema de ventas</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="css/productos.css">
 </head>
 
 <body>
     <aside class="barra-lateral">
-        <p class="barra-titulo">Sistema de ventas</p>
+        <div class="barra-marca">
+            <span class="barra-logo">SV</span>
+            <div>
+                <p class="barra-titulo">Sistema de ventas</p>
+                <p class="barra-subtitulo">Control de negocio</p>
+            </div>
+        </div>
+
         <nav class="menu">
-            <p class="menu-label">Menú</p>
+            <p class="menu-label">Gestión</p>
             <ul class="menu-list">
                 <li><a class="is-active" href="productos.html">Productos</a></li>
             </ul>
@@ -24,14 +32,11 @@
         <section class="section">
             <div class="contenido">
                 <div class="barra-acciones">
-                    <h1 class="title">Productos y stock</h1>
-                    <button type="button" class="button is-info" id="abrirModal">Nuevo producto</button>
-                </div>
-
-                <div class="aviso-stock" id="avisoStock">
-                    <button type="button" class="delete" id="cerrarAviso"></button>
-                    <p class="aviso-titulo" id="avisoTitulo"></p>
-                    <ul id="listaBajos"></ul>
+                    <div>
+                        <h1 class="title">Productos y stock</h1>
+                        <p class="subtitulo-pagina">Inventario, precios y control de stock</p>
+                    </div>
+                    <button type="button" class="button is-info" id="abrirModal">+ Nuevo producto</button>
                 </div>
 
                 <div class="caja-tabla table-container">
@@ -134,5 +139,4 @@
     </div>
     <script src="./js/productos.js"></script>
 </body>
-
 </html>
