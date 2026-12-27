@@ -1,9 +1,9 @@
 const { Router } = require('express')
+
+const productoRoutes = require('./producto.routes')
+
 const router = Router()
 
-//Ruta de prueba para saber que la API responde
-router.get('/', (req, res) => {
-  res.json({ mensaje: 'API sistema_ventas funcionando' })
-})
+router.use('/productos', productoRoutes)
 
 module.exports = router

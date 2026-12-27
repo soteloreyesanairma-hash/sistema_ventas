@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Productos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <link rel="stylesheet" href="css/productos.css">
+</head>
+
+<body>
+    <aside class="barra-lateral">
+        <p class="barra-titulo">Sistema de ventas</p>
+        <nav class="menu">
+            <p class="menu-label">Menú</p>
+            <ul class="menu-list">
+                <li><a class="is-active" href="productos.html">Productos</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="contenido-principal">
+        <section class="section">
+            <div class="contenido">
+                <div class="barra-acciones">
+                    <h1 class="title">Productos y stock</h1>
+                    <button type="button" class="button is-info" id="abrirModal">Nuevo producto</button>
+                </div>
+
+                <div class="aviso-stock" id="avisoStock">
+                    <button type="button" class="delete" id="cerrarAviso"></button>
+                    <p class="aviso-titulo" id="avisoTitulo"></p>
+                    <ul id="listaBajos"></ul>
+                </div>
+
+                <div class="caja-tabla table-container">
+                    <table class="table is-fullwidth is-hoverable tabla-lista">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Marca</th>
+                                <th>Presentación</th>
+                                <th>Categoría</th>
+                                <th>Precio compra</th>
+                                <th>Precio venta</th>
+                                <th>Stock</th>
+                                <th>Mínimo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Formulario flotante (sirve para crear y para editar) -->
+    <div class="fondo-modal" id="fondoModal">
+        <div class="caja-modal">
+            <h2 class="title is-4" id="tituloModal">Nuevo producto</h2>
+
+            <form id="formProducto">
+                <div class="field">
+                    <label class="label" for="nombre">Nombre</label>
+                    <input class="input" type="text" id="nombre" required>
+                </div>
+
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="marca">Marca</label>
+                            <input class="input" type="text" id="marca">
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="presentacion">Presentación</label>
+                            <input class="input" type="text" id="presentacion" placeholder="Ej: 730 g">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="idCategoria">Categoría</label>
+                    <div class="select is-fullwidth">
+                        <select id="idCategoria" required>
+                            <option value="">Seleccione...</option>
+                            <option value="1">DETERGENTE</option>
+                            <option value="2">AYUDIN</option>
+                            <option value="3">JABON</option>
+                            <option value="5">SUAVIZANTE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="precioCompra">Precio de compra</label>
+                            <input class="input" type="number" id="precioCompra" min="0.01" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="precioVenta">Precio de venta</label>
+                            <input class="input" type="number" id="precioVenta" min="0.01" step="0.01" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="stockActual">Stock actual</label>
+                            <input class="input" type="number" id="stockActual" min="0" value="0">
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="stockMinimo">Stock mínimo</label>
+                            <input class="input" type="number" id="stockMinimo" min="0" value="5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="button is-info" id="btnGuardar">Registrar</button>
+                    <button type="button" class="button" id="cerrarModal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="./js/productos.js"></script>
+</body>
+
+</html>

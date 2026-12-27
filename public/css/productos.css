@@ -1,0 +1,199 @@
+/* ===== Colores del sistema (cámbialos aquí y se actualiza todo) ===== */
+:root {
+  --azul: #14274e;
+  --azul-oscuro: #0b1735;
+  --azul-claro: #e8edf8;
+  --fondo: #f4f6fb;
+  --blanco: #ffffff;
+  --borde: #dfe4ef;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --peligro: #dc2626;
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+.title {
+  color: var(--azul);
+}
+
+/* ===== Barra lateral (azul oscuro con letras blancas) ===== */
+.barra-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background-color: var(--azul);
+  padding: 1.5rem 1rem;
+}
+
+.barra-titulo {
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  padding-left: 0.75rem;
+}
+
+.barra-lateral .menu-label {
+  color: #a9b6d6;
+}
+
+.barra-lateral .menu-list a {
+  color: #dbe3f5;
+  border-radius: 8px;
+}
+
+.barra-lateral .menu-list a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--blanco);
+}
+
+/* Opción de la página actual: blanca con letra azul */
+.barra-lateral .menu-list a.is-active {
+  background-color: var(--blanco);
+  color: var(--azul);
+  font-weight: 600;
+}
+
+.contenido-principal {
+  margin-left: 240px;
+}
+
+/* ===== Contenido ===== */
+.contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.barra-acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.barra-acciones .title {
+  margin-bottom: 0;
+}
+
+/* ===== Botones ===== */
+.button.is-info {
+  background-color: var(--azul);
+  border-color: transparent;
+  color: var(--blanco);
+}
+
+.button.is-info:hover,
+.button.is-info:focus {
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+/* Botón Editar: blanco con borde azul */
+.button.btn-editar {
+  background-color: var(--blanco);
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+.button.btn-editar:hover {
+  background-color: var(--azul);
+  color: var(--blanco);
+}
+
+/* Después de hacer clic vuelve a verse blanco (no se queda oscuro) */
+.button.btn-editar:focus:not(:hover) {
+  background-color: var(--blanco);
+  color: var(--azul);
+}
+
+/* ===== Tabla ===== */
+.caja-tabla {
+  background-color: var(--blanco);
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* Encabezado azul oscuro con letras blancas */
+.tabla-lista thead th {
+  background-color: var(--azul);
+  color: var(--blanco);
+  border-color: var(--azul);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.9rem 1rem;
+}
+
+.tabla-lista td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-color: var(--borde);
+}
+
+.tabla-lista tbody tr:hover td {
+  background-color: var(--azul-claro);
+}
+
+/* Stock bajo: el número se pone en rojo */
+.tabla-lista td.stock-bajo {
+  color: var(--peligro);
+  font-weight: 700;
+}
+
+/* ===== Formulario flotante (modal) ===== */
+.fondo-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(11, 23, 53, 0.55);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.fondo-modal.abierto {
+  display: flex;
+}
+
+.caja-modal {
+  background-color: var(--blanco);
+  border-radius: 12px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.input:focus,
+.select select:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(20, 39, 78, 0.2);
+}
+
+/* ===== Celular: la barra pasa arriba ===== */
+@media (max-width: 768px) {
+  .barra-lateral {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .contenido-principal {
+    margin-left: 0;
+  }
+}
